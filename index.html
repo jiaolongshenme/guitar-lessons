@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="从零起步基础教学 · 吉他课程资料浏览器">
+  <title>吉他课件 · 从零起步</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="吉他课件首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>拾弦</strong><small>GUITAR CLASSROOM</small></span>
+      </a>
+      <div class="sidebar-section-heading"><span>课程目录</span><span class="lesson-count" id="lesson-count">--</span></div>
+      <label class="search-box" for="lesson-search"><span class="search-icon" aria-hidden="true">⌕</span><input id="lesson-search" type="search" placeholder="搜索课时…" autocomplete="off"><kbd>⌘ K</kbd></label>
+      <div class="quick-filter" id="quick-filter" aria-label="快速筛选课程"></div>
+      <nav class="lesson-list" id="lesson-list" aria-label="课程列表"></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span><span>本地课件 · 离线可用</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="打开课程目录">☰</button>
+        <div class="breadcrumb"><span>从零起步基础教学</span><span class="crumb-separator">/</span><strong id="breadcrumb-lesson">正在读取…</strong></div>
+        <div class="topbar-actions"><span class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd><span>切换课时</span></span><button class="icon-button" id="theme-toggle" aria-label="切换显示模式" title="切换显示模式">◐</button></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="lesson-heading">
+          <div class="lesson-heading-copy"><div class="eyebrow"><span class="eyebrow-line"></span>BEGINNER COURSE <span class="eyebrow-dot">·</span> GUITAR</div><h1 id="lesson-title">课程加载中</h1><p id="lesson-subtitle">整理你的练习资料，从今天开始稳稳进步。</p></div>
+          <div class="lesson-switcher"><button class="switch-button" id="previous-lesson" aria-label="上一课">←</button><div class="switch-progress"><strong id="lesson-position">-- / --</strong><span>课程进度</span></div><button class="switch-button switch-next" id="next-lesson" aria-label="下一课">→</button></div>
+        </section>
+
+        <section class="stats-row" aria-label="本课资料统计">
+          <div class="stat-card"><span class="stat-icon stat-pages">▤</span><div><strong id="page-count">0</strong><span>份图文资料</span></div></div>
+          <div class="stat-card"><span class="stat-icon stat-audio">♫</span><div><strong id="audio-count">0</strong><span>段练习音频</span></div></div>
+          <div class="stat-card stat-note"><span class="note-icon">✳</span><p>左右并排阅读讲义<br><strong>用 ← → 键快速切换课时</strong></p></div>
+        </section>
+
+        <section class="materials-section" aria-labelledby="materials-heading">
+          <div class="section-heading"><div><div class="section-kicker">LESSON MATERIALS</div><h2 id="materials-heading">课堂讲义 <span class="heading-count" id="material-count">0</span></h2></div><div class="viewer-actions"><button class="tool-button" id="zoom-out" aria-label="缩小讲义">−</button><span class="zoom-value" id="zoom-value">适合页面</span><button class="tool-button" id="zoom-in" aria-label="放大讲义">+</button><span class="tool-divider"></span><button class="tool-button fullscreen-button" id="fullscreen" aria-label="全屏阅读" title="全屏阅读">⛶</button></div></div>
+          <div class="spread-frame" id="spread-frame">
+            <button class="spread-arrow spread-left" id="previous-spread" aria-label="上一组讲义">‹</button>
+            <div class="spread-viewer" id="spread-viewer"><div class="spread-empty">正在准备讲义…</div></div>
+            <button class="spread-arrow spread-right" id="next-spread" aria-label="下一组讲义">›</button>
+            <div class="spread-footer"><span id="spread-position">--</span><span>讲义可左右翻页 · 点击图片可查看原尺寸</span></div>
+          </div>
+        </section>
+
+        <section class="audio-section" id="audio-section" aria-labelledby="audio-heading">
+          <div class="section-heading audio-section-heading"><div><div class="section-kicker">LISTEN &amp; PRACTICE</div><h2 id="audio-heading">听一听，练起来 <span class="heading-count" id="audio-material-count">0</span></h2></div><span class="audio-caption">准备好吉他，跟着节奏慢慢来。</span></div>
+          <div class="audio-grid" id="audio-grid"></div>
+          <div class="empty-audio" id="empty-audio" hidden>本课暂时没有附带练习音频</div>
+        </section>
+        <footer class="page-footer"><span>拾弦 · 吉他学习空间</span><span>一弦一音，慢慢来就好</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+  <dialog class="image-dialog" id="image-dialog"><button class="dialog-close" id="dialog-close" aria-label="关闭图片">×</button><img id="dialog-image" alt="放大后的课程资料"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

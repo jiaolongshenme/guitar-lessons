@@ -1,0 +1,10 @@
+{
+  "name": "guitar-lesson-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local web viewer for the beginner guitar lesson materials.",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node generate-manifest.js"
+  }
+}
