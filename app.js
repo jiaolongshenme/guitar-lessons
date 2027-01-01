@@ -109,8 +109,9 @@ function renderLesson() {
 function prefetchNextLesson() {
   const next = state.lessons[state.lessonIndex + 1];
   if (!next) return;
-  for (const resource of next.resources) {
-    if (resource.type !== 'image' || !resource.preview) continue;
+  // Only prefetch the first spread so the next navigation feels instant without
+  // downloading every page of the next lesson in the background.
+  for (const resource of next.resources.filter((item) => item.type === 'image' && item.preview).slice(0, 2)) {
     const image = new Image();
     image.src = encodePath(resource.preview);
   }
