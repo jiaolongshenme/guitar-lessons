@@ -194,6 +194,10 @@ function selectLesson(index) {
   state.lessonIndex = index;
   state.spreadIndex = 0;
   renderLesson();
+  // Keep keyboard focus out of search/range controls after a lesson-button click.
+  if (document.activeElement instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    document.activeElement.blur();
+  }
   elements.spread.closest('.materials-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   closeMobileMenu();
 }
@@ -360,11 +364,35 @@ document.addEventListener('keydown', (event) => {
     elements.search.focus();
     return;
   }
-  if (event.key === 'Escape') closeMobileMenu();
-  if (event.key === 'ArrowLeft' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) selectLesson(state.lessonIndex - 1);
-  if (event.key === 'ArrowRight' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) selectLesson(state.lessonIndex + 1);
-  if (event.key === 'PageDown') changeSpread(1);
-  if (event.key === 'PageUp') changeSpread(-1);
+  if (event.key === 'Escape') {
+    closeMobileMenu();
+    if (document.activeElement === elements.search) elements.search.blur();
+    return;
+  }
+  // Enter leaves search mode, so arrow navigation is immediately available again.
+  if (event.key === 'Enter' && document.activeElement === elements.search) {
+    event.preventDefault();
+    elements.search.blur();
+    return;
+  }
+  const target = event.target;
+  const isTextEditing = target instanceof HTMLElement && (
+    ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable
+  );
+  // Range sliders keep their native arrow behavior; PageUp/PageDown still turns lesson pages.
+  const isRange = target instanceof HTMLInputElement && target.type === 'range';
+  if (event.key === 'ArrowLeft' && !isTextEditing && !isRange) {
+    event.preventDefault();
+    selectLesson(state.lessonIndex - 1);
+    return;
+  }
+  if (event.key === 'ArrowRight' && !isTextEditing && !isRange) {
+    event.preventDefault();
+    selectLesson(state.lessonIndex + 1);
+    return;
+  }
+  if (event.key === 'PageDown') { event.preventDefault(); changeSpread(1); }
+  if (event.key === 'PageUp') { event.preventDefault(); changeSpread(-1); }
 });
 
 if (localStorage.getItem('guitar-dark-mode') === 'on') document.documentElement.classList.add('dark-mode');
