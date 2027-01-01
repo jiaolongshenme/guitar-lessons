@@ -2,6 +2,7 @@
  {
   "number": 1,
   "title": "第 01 课",
+  "song": "粉刷匠",
   "folder": "第一期",
   "resources": [
    {
@@ -22,6 +23,7 @@
  {
   "number": 2,
   "title": "第 02 课",
+  "song": "小蜜蜂",
   "folder": "第二期",
   "resources": [
    {
@@ -48,6 +50,7 @@
  {
   "number": 3,
   "title": "第 03 课",
+  "song": "四季歌",
   "folder": "第三期",
   "resources": [
    {
@@ -68,6 +71,7 @@
  {
   "number": 4,
   "title": "第 04 课",
+  "song": "杨基歌",
   "folder": "第四期",
   "resources": [
    {
@@ -88,6 +92,7 @@
  {
   "number": 5,
   "title": "第 05 课",
+  "song": "嘀嗒",
   "folder": "第五期",
   "resources": [
    {
@@ -108,6 +113,7 @@
  {
   "number": 6,
   "title": "第 06 课",
+  "song": "虫儿飞",
   "folder": "第六期",
   "resources": [
    {
@@ -128,6 +134,7 @@
  {
   "number": 7,
   "title": "第 07 课",
+  "song": "莫斯科郊外的晚上",
   "folder": "第七期",
   "resources": [
    {
@@ -148,6 +155,7 @@
  {
   "number": 8,
   "title": "第 08 课",
+  "song": "绿袖子",
   "folder": "第八期",
   "resources": [
    {
@@ -168,6 +176,7 @@
  {
   "number": 9,
   "title": "第 09 课",
+  "song": "小蜜蜂",
   "folder": "第九期",
   "resources": [
    {
@@ -188,6 +197,7 @@
  {
   "number": 10,
   "title": "第 10 课",
+  "song": "小星星",
   "folder": "第十期",
   "resources": [
    {
@@ -215,6 +225,7 @@
  {
   "number": 11,
   "title": "第 11 课",
+  "song": "生日歌",
   "folder": "第十一期",
   "resources": [
    {
@@ -235,6 +246,7 @@
  {
   "number": 12,
   "title": "第 12 课",
+  "song": "",
   "folder": "第十二期",
   "resources": [
    {
@@ -256,6 +268,7 @@
  {
   "number": 13,
   "title": "第 13 课",
+  "song": "",
   "folder": "第十三期",
   "resources": [
    {
@@ -270,6 +283,7 @@
  {
   "number": 14,
   "title": "第 14 课",
+  "song": "",
   "folder": "第十四课",
   "resources": [
    {
@@ -284,6 +298,7 @@
  {
   "number": 15,
   "title": "第 15 课",
+  "song": "",
   "folder": "第十五课",
   "resources": [
    {
@@ -305,6 +320,7 @@
  {
   "number": 16,
   "title": "第 16 课",
+  "song": "",
   "folder": "第十六课",
   "resources": [
    {
@@ -326,6 +342,7 @@
  {
   "number": 17,
   "title": "第 17 课",
+  "song": "",
   "folder": "第十七课",
   "resources": [
    {
@@ -340,6 +357,7 @@
  {
   "number": 18,
   "title": "第 18 课",
+  "song": "",
   "folder": "第十八课",
   "resources": [
    {
@@ -361,6 +379,7 @@
  {
   "number": 19,
   "title": "第 19 课",
+  "song": "",
   "folder": "第十九课",
   "resources": [
    {
@@ -382,6 +401,7 @@
  {
   "number": 20,
   "title": "第 20 课",
+  "song": "",
   "folder": "第二十课",
   "resources": [
    {
@@ -396,6 +416,7 @@
  {
   "number": 21,
   "title": "第 21 课",
+  "song": "",
   "folder": "第二十一课",
   "resources": [
    {
@@ -410,6 +431,7 @@
  {
   "number": 22,
   "title": "第 22 课",
+  "song": "",
   "folder": "第二十二课",
   "resources": [
    {
@@ -431,6 +453,7 @@
  {
   "number": 23,
   "title": "第 23 课",
+  "song": "",
   "folder": "第二十三课",
   "resources": [
    {
@@ -452,6 +475,7 @@
  {
   "number": 24,
   "title": "第 24 课",
+  "song": "",
   "folder": "第二十四课",
   "resources": [
    {
@@ -473,6 +497,7 @@
  {
   "number": 25,
   "title": "第 25 课",
+  "song": "",
   "folder": "第二十五课",
   "resources": [
    {
@@ -494,6 +519,7 @@
  {
   "number": 26,
   "title": "第 26 课",
+  "song": "",
   "folder": "第二十六课",
   "resources": [
    {
@@ -522,6 +548,7 @@
  {
   "number": 27,
   "title": "第 27 课",
+  "song": "",
   "folder": "第二十七课",
   "resources": [
    {
@@ -543,6 +570,7 @@
  {
   "number": 28,
   "title": "第 28 课",
+  "song": "",
   "folder": "第二十八课",
   "resources": [
    {
@@ -564,6 +592,7 @@
  {
   "number": 29,
   "title": "第 29 课",
+  "song": "",
   "folder": "第二十九课",
   "resources": [
    {
@@ -592,6 +621,7 @@
  {
   "number": 30,
   "title": "第 30 课",
+  "song": "",
   "folder": "第三十课",
   "resources": [
    {
@@ -613,6 +643,7 @@
  {
   "number": 31,
   "title": "第 31 课",
+  "song": "",
   "folder": "第三十一课",
   "resources": [
    {
@@ -641,6 +672,7 @@
  {
   "number": 32,
   "title": "第 32 课",
+  "song": "",
   "folder": "第三十二课",
   "resources": [
    {
@@ -662,6 +694,7 @@
  {
   "number": 33,
   "title": "第 33 课",
+  "song": "",
   "folder": "第三十三课",
   "resources": [
    {
@@ -683,6 +716,7 @@
  {
   "number": 34,
   "title": "第 34 课",
+  "song": "",
   "folder": "第三十四课",
   "resources": [
    {
@@ -711,6 +745,7 @@
  {
   "number": 35,
   "title": "第 35 课",
+  "song": "",
   "folder": "第三十五课",
   "resources": [
    {
@@ -732,6 +767,7 @@
  {
   "number": 36,
   "title": "第 36 课",
+  "song": "",
   "folder": "第三十六课",
   "resources": [
    {
@@ -753,6 +789,7 @@
  {
   "number": 37,
   "title": "第 37 课",
+  "song": "",
   "folder": "第三十七课",
   "resources": [
    {
@@ -774,6 +811,7 @@
  {
   "number": 38,
   "title": "第 38 课",
+  "song": "",
   "folder": "第三十八课",
   "resources": [
    {
@@ -802,6 +840,7 @@
  {
   "number": 39,
   "title": "第 39 课",
+  "song": "",
   "folder": "第三十九课",
   "resources": [
    {
@@ -823,6 +862,7 @@
  {
   "number": 40,
   "title": "第 40 课",
+  "song": "",
   "folder": "第四十课",
   "resources": [
    {
@@ -844,6 +884,7 @@
  {
   "number": 41,
   "title": "第 41 课",
+  "song": "",
   "folder": "第四十一课",
   "resources": [
    {
@@ -872,6 +913,7 @@
  {
   "number": 42,
   "title": "第 42 课",
+  "song": "",
   "folder": "第四十二课",
   "resources": [
    {
@@ -893,6 +935,7 @@
  {
   "number": 43,
   "title": "第 43 课",
+  "song": "",
   "folder": "第四十三课",
   "resources": [
    {
@@ -921,6 +964,7 @@
  {
   "number": 44,
   "title": "第 44 课",
+  "song": "",
   "folder": "第四十四课",
   "resources": [
    {
@@ -949,6 +993,7 @@
  {
   "number": 45,
   "title": "第 45 课",
+  "song": "",
   "folder": "第四十五课",
   "resources": [
    {
@@ -977,6 +1022,7 @@
  {
   "number": 46,
   "title": "第 46 课",
+  "song": "",
   "folder": "第四十六课",
   "resources": [
    {
@@ -1005,6 +1051,7 @@
  {
   "number": 47,
   "title": "第 47 课",
+  "song": "",
   "folder": "第四十七课",
   "resources": [
    {
@@ -1033,6 +1080,7 @@
  {
   "number": 48,
   "title": "第 48 课",
+  "song": "",
   "folder": "第四十八课",
   "resources": [
    {
@@ -1054,6 +1102,7 @@
  {
   "number": 49,
   "title": "第 49 课",
+  "song": "",
   "folder": "第四十九课",
   "resources": [
    {
@@ -1082,6 +1131,7 @@
  {
   "number": 50,
   "title": "第 50 课",
+  "song": "秋天来了",
   "folder": "第五十课",
   "resources": [
    {
@@ -1116,6 +1166,7 @@
  {
   "number": 51,
   "title": "第 51 课",
+  "song": "",
   "folder": "第五十一课",
   "resources": [
    {
@@ -1151,6 +1202,7 @@
  {
   "number": 52,
   "title": "第 52 课",
+  "song": "",
   "folder": "第五十二课",
   "resources": [
    {
@@ -1179,6 +1231,7 @@
  {
   "number": 53,
   "title": "第 53 课",
+  "song": "",
   "folder": "第五十三课",
   "resources": [
    {
@@ -1200,6 +1253,7 @@
  {
   "number": 54,
   "title": "第 54 课",
+  "song": "",
   "folder": "第五十四课",
   "resources": [
    {
@@ -1221,6 +1275,7 @@
  {
   "number": 55,
   "title": "第 55 课",
+  "song": "",
   "folder": "第五十五课",
   "resources": [
    {
@@ -1249,6 +1304,7 @@
  {
   "number": 56,
   "title": "第 56 课",
+  "song": "",
   "folder": "第五十六课",
   "resources": [
    {
@@ -1284,6 +1340,7 @@
  {
   "number": 57,
   "title": "第 57 课",
+  "song": "",
   "folder": "第五十七课",
   "resources": [
    {
@@ -1312,6 +1369,7 @@
  {
   "number": 58,
   "title": "第 58 课",
+  "song": "",
   "folder": "第五十八课",
   "resources": [
    {
@@ -1340,6 +1398,7 @@
  {
   "number": 59,
   "title": "第 59 课",
+  "song": "",
   "folder": "第五十九课",
   "resources": [
    {
@@ -1368,6 +1427,7 @@
  {
   "number": 60,
   "title": "第 60 课",
+  "song": "",
   "folder": "第六十课",
   "resources": [
    {
@@ -1403,6 +1463,7 @@
  {
   "number": 61,
   "title": "第 61 课",
+  "song": "",
   "folder": "第六十一课",
   "resources": [
    {
@@ -1431,6 +1492,7 @@
  {
   "number": 62,
   "title": "第 62 课",
+  "song": "",
   "folder": "第六十二课",
   "resources": [
    {
@@ -1459,6 +1521,7 @@
  {
   "number": 63,
   "title": "第 63 课",
+  "song": "",
   "folder": "第六十三课",
   "resources": [
    {
@@ -1494,6 +1557,7 @@
  {
   "number": 64,
   "title": "第 64 课",
+  "song": "",
   "folder": "第六十四课",
   "resources": [
    {
@@ -1522,6 +1586,7 @@
  {
   "number": 65,
   "title": "第 65 课",
+  "song": "",
   "folder": "第六十五课",
   "resources": [
    {
@@ -1550,6 +1615,7 @@
  {
   "number": 66,
   "title": "第 66 课",
+  "song": "",
   "folder": "第六十六课",
   "resources": [
    {
@@ -1578,6 +1644,7 @@
  {
   "number": 67,
   "title": "第 67 课",
+  "song": "",
   "folder": "第六十七课",
   "resources": [
    {
@@ -1606,6 +1673,7 @@
  {
   "number": 68,
   "title": "第 68 课",
+  "song": "",
   "folder": "第六十八课",
   "resources": [
    {
@@ -1641,6 +1709,7 @@
  {
   "number": 69,
   "title": "第 69 课",
+  "song": "",
   "folder": "第六十九课",
   "resources": [
    {
@@ -1683,6 +1752,7 @@
  {
   "number": 71,
   "title": "第 71 课",
+  "song": "",
   "folder": "第七十一课",
   "resources": [
    {
@@ -1718,6 +1788,7 @@
  {
   "number": 72,
   "title": "第 72 课",
+  "song": "",
   "folder": "第七十二课",
   "resources": [
    {
@@ -1746,6 +1817,7 @@
  {
   "number": 73,
   "title": "第 73 课",
+  "song": "",
   "folder": "第七十三课",
   "resources": [
    {
@@ -1767,6 +1839,7 @@
  {
   "number": 74,
   "title": "第 74 课",
+  "song": "",
   "folder": "第七十四课",
   "resources": [
    {
@@ -1795,6 +1868,7 @@
  {
   "number": 75,
   "title": "第 75 课",
+  "song": "",
   "folder": "第七十五课",
   "resources": [
    {
@@ -1823,6 +1897,7 @@
  {
   "number": 76,
   "title": "第 76 课",
+  "song": "",
   "folder": "第七十六课",
   "resources": [
    {
@@ -1865,6 +1940,7 @@
  {
   "number": 77,
   "title": "第 77 课",
+  "song": "",
   "folder": "第七十七课",
   "resources": [
    {
@@ -1886,6 +1962,7 @@
  {
   "number": 78,
   "title": "第 78 课",
+  "song": "",
   "folder": "第七十八课",
   "resources": [
    {
@@ -1907,6 +1984,7 @@
  {
   "number": 79,
   "title": "第 79 课",
+  "song": "",
   "folder": "第七十九课",
   "resources": [
    {
@@ -1935,6 +2013,7 @@
  {
   "number": 80,
   "title": "第 80 课",
+  "song": "",
   "folder": "第八十课",
   "resources": [
    {
@@ -1949,6 +2028,7 @@
  {
   "number": 82,
   "title": "第 82 课",
+  "song": "",
   "folder": "第八十二课",
   "resources": [
    {
@@ -1963,6 +2043,7 @@
  {
   "number": 83,
   "title": "第 83 课",
+  "song": "",
   "folder": "第八十三课",
   "resources": [
    {
@@ -1977,6 +2058,7 @@
  {
   "number": 84,
   "title": "第 84 课",
+  "song": "",
   "folder": "第八十四课",
   "resources": [
    {
@@ -2012,6 +2094,7 @@
  {
   "number": 85,
   "title": "第 85 课",
+  "song": "",
   "folder": "第八十五课",
   "resources": [
    {
@@ -2040,6 +2123,7 @@
  {
   "number": 86,
   "title": "第 86 课",
+  "song": "",
   "folder": "第八十六课",
   "resources": [
    {
@@ -2075,6 +2159,7 @@
  {
   "number": 87,
   "title": "第 87 课",
+  "song": "奇异的关联",
   "folder": "第八十七课",
   "resources": [
    {
@@ -2101,6 +2186,7 @@
  {
   "number": 89,
   "title": "第 89 课",
+  "song": "",
   "folder": "第八十九课",
   "resources": [
    {
@@ -2136,6 +2222,7 @@
  {
   "number": 90,
   "title": "第 90 课",
+  "song": "",
   "folder": "第九十课",
   "resources": [
    {
@@ -2171,6 +2258,7 @@
  {
   "number": 91,
   "title": "第 91 课",
+  "song": "",
   "folder": "第九十一课",
   "resources": [
    {
@@ -2199,6 +2287,7 @@
  {
   "number": 92,
   "title": "第 92 课",
+  "song": "",
   "folder": "第九十二课",
   "resources": [
    {
@@ -2227,6 +2316,7 @@
  {
   "number": 93,
   "title": "第 93 课",
+  "song": "",
   "folder": "第九十三课",
   "resources": [
    {
@@ -2248,6 +2338,7 @@
  {
   "number": 94,
   "title": "第 94 课",
+  "song": "",
   "folder": "第九十四课",
   "resources": [
    {
@@ -2290,6 +2381,7 @@
  {
   "number": 95,
   "title": "第 95 课",
+  "song": "不能说的秘密",
   "folder": "第九十五课",
   "resources": [
    {
@@ -2359,6 +2451,7 @@
  {
   "number": 96,
   "title": "第 96 课",
+  "song": "",
   "folder": "第九十六课",
   "resources": [
    {
@@ -2373,6 +2466,7 @@
  {
   "number": 97,
   "title": "第 97 课",
+  "song": "",
   "folder": "第九十七课",
   "resources": [
    {
@@ -2470,6 +2564,7 @@
  {
   "number": 99,
   "title": "第 99 课",
+  "song": "",
   "folder": "第九十九课",
   "resources": [
    {
