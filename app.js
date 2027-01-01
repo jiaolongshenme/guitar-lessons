@@ -103,6 +103,17 @@ function renderLesson() {
   renderOtherFiles(otherFiles);
   history.replaceState(null, '', `${location.pathname}?lesson=${lesson.number}`);
   document.title = `${lesson.title} · 吉他课件`;
+  prefetchNextLesson();
+}
+
+function prefetchNextLesson() {
+  const next = state.lessons[state.lessonIndex + 1];
+  if (!next) return;
+  for (const resource of next.resources) {
+    if (resource.type !== 'image' || !resource.preview) continue;
+    const image = new Image();
+    image.src = encodePath(resource.preview);
+  }
 }
 
 function renderSpread(pages) {
@@ -123,7 +134,9 @@ function renderSpread(pages) {
     if (resource.type === 'pdf') {
       return `<div class="spread-page"><iframe class="pdf-page" src="${source}#toolbar=1&navpanes=0" title="${label}"></iframe><span class="page-label">${label}</span></div>`;
     }
-    return `<button class="spread-page" data-image="${source}" aria-label="放大查看 ${label}"><img src="${source}" alt="${label}" loading="lazy"><span class="page-label">${label}</span></button>`;
+    // Show the lightweight preview in the spread; the dialog loads the full-resolution original.
+    const displaySource = resource.preview ? escapeHtml(encodePath(resource.preview)) : source;
+    return `<button class="spread-page" data-image="${source}" aria-label="放大查看 ${label}"><img src="${displaySource}" alt="${label}" loading="lazy" decoding="async"><span class="page-label">${label}</span></button>`;
   }).join('');
   elements.spreadPosition.textContent = `${state.spreadIndex + 1}–${Math.min(state.spreadIndex + 2, pages.length)} / ${pages.length} 份资料`;
   elements.previousSpread.disabled = state.spreadIndex === 0;

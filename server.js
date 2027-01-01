@@ -84,14 +84,23 @@ async function getLessons() {
     const resources = files.map((relativePath) => {
       const extension = path.extname(relativePath).toLowerCase();
       const segments = relativePath.split('/');
-      return {
+      const isImage = ['.jpg', '.jpeg', '.png', '.webp', '.gif'].includes(extension);
+      const resource = {
         name: path.basename(relativePath),
         path: `/materials/${segments.map(encodeURIComponent).join('/')}`,
         group: segments.length > 2 ? segments.slice(1, -1).join(' / ') : '',
-        type: ['.jpg', '.jpeg', '.png', '.webp', '.gif'].includes(extension) ? 'image'
+        type: isImage ? 'image'
           : extension === '.pdf' ? 'pdf'
             : ['.mp3', '.m4a', '.wav', '.ogg'].includes(extension) ? 'audio' : 'file',
       };
+      if (isImage) {
+        const previewRelative = relativePath.replace(/\.[^.]+$/, '.jpg');
+        try {
+          require('node:fs').accessSync(path.join(ROOT, 'previews', previewRelative));
+          resource.preview = `/previews/${previewRelative.split('/').map(encodeURIComponent).join('/')}`;
+        } catch { /* preview not generated yet */ }
+      }
+      return resource;
     });
     resources.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN', { numeric: true }));
     lessons.push({

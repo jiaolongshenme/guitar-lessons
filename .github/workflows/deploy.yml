@@ -25,6 +25,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Generate preview images
+        run: |
+          if [ ! -d previews ]; then
+            echo "previews/ missing — install ImageMagick and generate in CI" >&2
+            exit 1
+          fi
       - name: Generate lesson manifest
         run: node generate-manifest.js
       - uses: actions/configure-pages@v5
