@@ -2,6 +2,7 @@
 // Usage: node generate-manifest.js
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { songNameFromResources } = require('./lesson-utils.js');
 
 const ROOT = __dirname;
 const MATERIALS_DIR = path.join(ROOT, '从零起步基础教学');
@@ -67,7 +68,7 @@ async function main() {
       return resource;
     });
     resources.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN', { numeric: true }));
-    lessons.push({ number, title: `第 ${String(number).padStart(2, '0')} 课`, folder: entry.name, resources });
+    lessons.push({ number, title: `第 ${String(number).padStart(2, '0')} 课`, song: songNameFromResources(resources), folder: entry.name, resources });
   }
   lessons.sort((a, b) => a.number - b.number);
   await fs.writeFile(path.join(ROOT, 'lessons.json'), JSON.stringify(lessons, null, 1));
