@@ -106,6 +106,7 @@ async function getLessons() {
     lessons.push({
       number,
       title: `第 ${String(number).padStart(2, '0')} 课`,
+      song: require('./lesson-utils.js').songNameFromResources(resources),
       folder: entry.name,
       resources,
     });
