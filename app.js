@@ -54,7 +54,7 @@ function renderFilters() {
 
 function renderLessonList() {
   const filtered = state.lessons.filter((lesson) => {
-    const matchesText = `${lesson.title} ${lesson.folder}`.toLowerCase().includes(state.search.toLowerCase());
+    const matchesText = `${lesson.title} ${lesson.song || ''} ${lesson.folder}`.toLowerCase().includes(state.search.toLowerCase());
     const images = lesson.resources.filter((resource) => resource.type === 'image').length;
     const audio = lesson.resources.filter((resource) => resource.type === 'audio').length;
     const matchesFilter = state.filter === '全部' || (state.filter === '有图片' && images > 0) || (state.filter === '有音频' && audio > 0);
@@ -70,7 +70,9 @@ function renderLessonList() {
     }
     const images = lesson.resources.filter((resource) => resource.type === 'image').length;
     const isActive = state.lessons[state.lessonIndex]?.number === lesson.number;
-    chunks.push(`<button class="lesson-item${isActive ? ' active' : ''}" data-number="${lesson.number}" aria-current="${isActive ? 'page' : 'false'}"><span class="lesson-item-main"><span class="lesson-item-number">${String(lesson.number).padStart(2, '0')}</span><span class="lesson-item-title">${escapeHtml(lesson.title)}</span></span><span class="lesson-item-meta">${images} 页</span></button>`);
+    // Sidebar shows the song name when available (first song of the lesson).
+    const label = lesson.song || lesson.title;
+    chunks.push(`<button class="lesson-item${isActive ? ' active' : ''}" data-number="${lesson.number}" aria-current="${isActive ? 'page' : 'false'}" title="${escapeHtml(lesson.title)}${lesson.song ? ` · ${escapeHtml(lesson.song)}` : ''}"><span class="lesson-item-main"><span class="lesson-item-number">${String(lesson.number).padStart(2, '0')}</span><span class="lesson-item-title">${escapeHtml(label)}</span></span><span class="lesson-item-meta">${images} 页</span></button>`);
   }
   elements.lessonList.innerHTML = chunks.length ? chunks.join('') : '<div class="spread-empty">没有找到符合条件的课时</div>';
   elements.lessonCount.textContent = `${state.lessons.length} 课`;
@@ -85,7 +87,7 @@ function renderLesson() {
   const pages = [...images, ...pdfs];
   const otherFiles = lesson.resources.filter((resource) => resource.type === 'file');
   state.spreadIndex = Math.min(state.spreadIndex, Math.max(0, pages.length - 1));
-  elements.title.textContent = lesson.title;
+  elements.title.textContent = lesson.song ? `${lesson.title} · ${lesson.song}` : lesson.title;
   elements.subtitle.textContent = pages.length
     ? `本课收录 ${pages.length} 份讲义${audios.length ? `与 ${audios.length} 段练习音频` : ''}，准备好吉他，开始练习吧。`
     : '本课暂未添加讲义资料，先浏览其他课时吧。';
