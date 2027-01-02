@@ -119,9 +119,10 @@ function prefetchNextLesson() {
   }
 }
 
-// Fullscreen modes (in-page immersive or OS fullscreen) show up to 3 pages side by side.
+// Fullscreen modes show 2 (default, larger) or 3 pages; toggle via the toolbar button.
+state.fullscreenCount = Number(localStorage.getItem('guitar-fullscreen-count')) === 3 ? 3 : 2;
 function spreadSize() {
-  return ($('#spread-frame').classList.contains('immersive') || document.fullscreenElement) ? 3 : 2;
+  return ($('#spread-frame').classList.contains('immersive') || document.fullscreenElement) ? state.fullscreenCount : 2;
 }
 
 function currentPages() {
@@ -309,22 +310,38 @@ $('#fullscreen').addEventListener('click', async () => {
 
 // In-page immersive mode: fixed overlay inside the page (no OS fullscreen),
 // centered spread, keyboard lesson navigation still works, Esc exits.
+function updateSpreadToggle() {
+  const button = $('#spread-toggle');
+  if (!button) return;
+  button.textContent = state.fullscreenCount === 3 ? '▥▥▥' : '▥▥';
+  button.title = state.fullscreenCount === 3 ? '切换为双页（更大）' : '切换为三页并排';
+}
 function setImmersive(on) {
   $('#spread-frame').classList.toggle('immersive', on);
   document.body.classList.toggle('immersive-open', on);
   $('#immersive').setAttribute('aria-pressed', String(on));
-  // Align the spread to the new page count (3 in fullscreen, 2 normal).
+  // Align the spread to the current page count.
   state.spreadIndex = Math.floor(state.spreadIndex / spreadSize()) * spreadSize();
   renderSpread(currentPages());
-  if (on) showToast('网页全屏 · 最多三页并排 · ← → 切换课时 · Esc 退出');
+  updateSpreadToggle();
+  if (on) showToast('网页全屏 · ← → 切换课时 · Esc 退出');
 }
 $('#immersive').addEventListener('click', () => setImmersive(!$('#spread-frame').classList.contains('immersive')));
 $('#immersive-exit').addEventListener('click', () => setImmersive(false));
+$('#spread-toggle').addEventListener('click', () => {
+  state.fullscreenCount = state.fullscreenCount === 3 ? 2 : 3;
+  localStorage.setItem('guitar-fullscreen-count', String(state.fullscreenCount));
+  state.spreadIndex = Math.floor(state.spreadIndex / spreadSize()) * spreadSize();
+  renderSpread(currentPages());
+  updateSpreadToggle();
+});
 // Re-render when OS fullscreen is entered/left (including Esc exit).
 document.addEventListener('fullscreenchange', () => {
   state.spreadIndex = Math.floor(state.spreadIndex / spreadSize()) * spreadSize();
   renderSpread(currentPages());
+  updateSpreadToggle();
 });
+updateSpreadToggle();
 
 elements.spread.addEventListener('click', (event) => {
   const page = event.target.closest('[data-image]');
