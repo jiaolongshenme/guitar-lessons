@@ -39,3 +39,11 @@ body.immersive-open{overflow:hidden}
 .spread-toggle{display:none}
 .spread-frame.immersive .spread-toggle,.spread-frame:fullscreen .spread-toggle{display:grid;place-items:center;position:absolute;top:14px;right:60px;z-index:2;height:34px;padding:0 12px;border:1px solid rgba(255,255,255,.25);border-radius:17px;background:rgba(255,255,255,.12);color:#e7ece4;font-size:12px;letter-spacing:2px;cursor:pointer}
 .spread-frame.immersive .spread-toggle:hover,.spread-frame:fullscreen .spread-toggle:hover{background:rgba(255,255,255,.28)}
+
+/* Maximize three-page fullscreen spread: near-full viewport width, minimal chrome. */
+.spread-frame.immersive,.spread-frame:fullscreen{padding:10px 36px 0}
+.spread-frame.immersive .spread-viewer,.spread-frame:fullscreen .spread-viewer{width:calc(100vw - 76px);max-width:none;gap:8px}
+.spread-frame.immersive .spread-page img,.spread-frame:fullscreen .spread-page img{max-height:92vh}
+.spread-frame.immersive .pdf-page,.spread-frame:fullscreen .pdf-page{height:92vh}
+.spread-frame.immersive .spread-footer,.spread-frame:fullscreen .spread-footer{width:calc(100vw - 76px);max-width:none;margin-top:8px;padding:7px 0}
+@media(max-width:700px){.spread-frame.immersive .spread-viewer,.spread-frame:fullscreen .spread-viewer{gap:5px}.spread-frame.immersive,.spread-frame:fullscreen{padding:12px 28px 0}}
