@@ -65,3 +65,14 @@ body.immersive-open{overflow:hidden}
 .dark-mode .practice-info strong{color:#e2e8de}
 .dark-mode .practice-undo{background:#2b322c;border-color:#3c443c;color:#a8b0a2}
 @media(max-width:700px){.practice-card{grid-column:1/-1}.practice-info>span{font-size:9px}}
+
+/* Practice widget inside fullscreen previews */
+.fullscreen-practice{display:none}
+.spread-frame.immersive .fullscreen-practice,.spread-frame:fullscreen .fullscreen-practice{display:flex;align-items:center;gap:10px;position:absolute;top:14px;left:16px;z-index:2;padding:5px 6px 5px 12px;border:1px solid rgba(255,255,255,.22);border-radius:19px;background:rgba(255,255,255,.1);color:#dfe6da;font-size:12px}
+.fp-count strong{color:#fff;font-size:14px}
+.fp-log{display:flex;align-items:center;gap:6px;padding:6px 11px;border:0;border-radius:14px;background:#4c6b50;color:#fff;font-size:11px;font-weight:600;cursor:pointer;transition:.15s}
+.fp-log:hover{background:#5b7f60}
+.fp-log:active{transform:scale(.95)}
+.fp-log kbd{padding:1px 5px;border:1px solid rgba(255,255,255,.4);border-radius:4px;font-family:inherit;font-size:9px}
+.fp-flash{animation:fpFlash .6s ease}
+@keyframes fpFlash{0%{box-shadow:0 0 0 0 rgba(120,180,130,.55)}100%{box-shadow:0 0 0 12px rgba(120,180,130,0)}}
