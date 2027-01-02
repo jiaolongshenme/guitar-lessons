@@ -27,3 +27,6 @@ body.immersive-open{overflow:hidden}
 .immersive-exit{display:none}
 .spread-frame.immersive .immersive-exit,.spread-frame:fullscreen .immersive-exit{display:grid;place-items:center;position:absolute;top:14px;right:16px;z-index:2;width:34px;height:34px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.12);color:#e7ece4;font-size:20px;cursor:pointer}
 .spread-frame.immersive .immersive-exit:hover,.spread-frame:fullscreen .immersive-exit:hover{background:rgba(255,255,255,.28)}
+
+/* Fullscreen spreads may show three pages; keep them all visible on small screens too. */
+@media(max-width:700px){.spread-frame.immersive .spread-page:nth-child(2),.spread-frame:fullscreen .spread-page:nth-child(2){display:flex}.spread-frame.immersive .spread-viewer,.spread-frame:fullscreen .spread-viewer{gap:8px}.spread-frame.immersive,.spread-frame:fullscreen{padding:20px 30px 0}}
