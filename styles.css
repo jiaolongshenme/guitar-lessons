@@ -11,3 +11,19 @@
 .spread-frame:fullscreen .spread-footer span:first-child{color:#cfd6cb}
 .spread-frame:fullscreen .spread-arrow{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#e7ece4}
 .spread-frame:fullscreen .spread-arrow:hover:not(:disabled){background:rgba(255,255,255,.28);color:#fff}
+
+/* In-page immersive mode: fixed overlay, no OS fullscreen. */
+body.immersive-open{overflow:hidden}
+.spread-frame.immersive{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 56px 0;margin:0;background:#171b16;border:0;border-radius:0;box-shadow:none}
+.spread-frame.immersive .spread-viewer{display:flex;justify-content:center;align-items:center;gap:18px;width:min(1500px,92vw)}
+.spread-frame.immersive .spread-page{min-height:0;width:auto;max-width:100%}
+.spread-frame.immersive .spread-page img{width:auto;max-width:100%;max-height:82vh}
+.spread-frame.immersive .spread-page:has(.pdf-page){width:100%}
+.spread-frame.immersive .pdf-page{height:82vh}
+.spread-frame.immersive .spread-footer{width:min(1500px,92vw);color:#9aa396;border-top-color:#3a423a}
+.spread-frame.immersive .spread-footer span:first-child{color:#cfd6cb}
+.spread-frame.immersive .spread-arrow{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#e7ece4}
+.spread-frame.immersive .spread-arrow:hover:not(:disabled){background:rgba(255,255,255,.28);color:#fff}
+.immersive-exit{display:none}
+.spread-frame.immersive .immersive-exit,.spread-frame:fullscreen .immersive-exit{display:grid;place-items:center;position:absolute;top:14px;right:16px;z-index:2;width:34px;height:34px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.12);color:#e7ece4;font-size:20px;cursor:pointer}
+.spread-frame.immersive .immersive-exit:hover,.spread-frame:fullscreen .immersive-exit:hover{background:rgba(255,255,255,.28)}
