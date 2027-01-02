@@ -47,3 +47,21 @@ body.immersive-open{overflow:hidden}
 .spread-frame.immersive .pdf-page,.spread-frame:fullscreen .pdf-page{height:92vh}
 .spread-frame.immersive .spread-footer,.spread-frame:fullscreen .spread-footer{width:calc(100vw - 76px);max-width:none;margin-top:8px;padding:7px 0}
 @media(max-width:700px){.spread-frame.immersive .spread-viewer,.spread-frame:fullscreen .spread-viewer{gap:5px}.spread-frame.immersive,.spread-frame:fullscreen{padding:12px 28px 0}}
+
+/* Practice log card */
+.stat-practice{color:#5b8a63;background:#eef5ef}
+.practice-card{gap:10px}
+.practice-info{display:grid;gap:2px;min-width:0}
+.practice-info strong{color:#3c4439;font-size:15px;font-weight:600}
+.practice-info>span{color:#969b91;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.practice-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.practice-log-button{padding:7px 11px;border:0;border-radius:7px;background:var(--green);color:#fff;font-size:10px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s}
+.practice-log-button:hover{background:#344a37}
+.practice-log-button:active{transform:scale(.96)}
+.practice-undo{padding:5px 7px;border:1px solid #e4e7e0;border-radius:6px;background:#fff;color:#98a094;font-size:9px;cursor:pointer}
+.practice-undo:hover{color:#6b7365;border-color:#cfd4ca}
+.practice-flash{animation:practiceFlash .6s ease}
+@keyframes practiceFlash{0%{box-shadow:0 0 0 0 rgba(91,138,99,.45)}100%{box-shadow:0 0 0 12px rgba(91,138,99,0)}}
+.dark-mode .practice-info strong{color:#e2e8de}
+.dark-mode .practice-undo{background:#2b322c;border-color:#3c443c;color:#a8b0a2}
+@media(max-width:700px){.practice-card{grid-column:1/-1}.practice-info>span{font-size:9px}}
