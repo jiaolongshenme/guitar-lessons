@@ -1,6 +1,6 @@
 // Generate lightweight preview images (max width 1200, JPEG q70) for fast web loading.
 // Originals stay untouched; clicking a page in the viewer loads the original.
-// Usage: node generate-previews.js   (macOS: uses built-in sips)
+// Usage: node generate-previews.js [--force]   (macOS: uses built-in sips)
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
@@ -11,8 +11,8 @@ const execFileAsync = promisify(execFile);
 const ROOT = __dirname;
 const MATERIALS_DIR = path.join(ROOT, '从零起步基础教学');
 const PREVIEW_DIR = path.join(ROOT, 'previews');
-const MAX_WIDTH = 1200;
-const QUALITY = 70;
+const MAX_WIDTH = Number(process.env.PREVIEW_WIDTH || 800);
+const QUALITY = Number(process.env.PREVIEW_QUALITY || 55);
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif']);
 
 async function collectImages(directory, relativeDirectory = '') {
@@ -33,7 +33,7 @@ async function makePreview(image) {
   await fs.mkdir(path.dirname(target), { recursive: true });
   try {
     const [sourceStat, targetStat] = await Promise.all([fs.stat(image.absolutePath), fs.stat(target)]);
-    if (targetStat.mtimeMs >= sourceStat.mtimeMs) return { skipped: true, target };
+    if (!process.argv.includes('--force') && targetStat.mtimeMs >= sourceStat.mtimeMs) return { skipped: true, target };
   } catch { /* target missing — generate */ }
   await execFileAsync('sips', [
     '--resampleWidth', String(MAX_WIDTH),
