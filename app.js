@@ -142,8 +142,9 @@ function renderPractice() {
   $('#practice-count').textContent = String(entries.length);
   $('#practice-last').textContent = entries.length ? `最近：${formatPracticeTime(entries[entries.length - 1])}` : '练完一次就记一笔';
   $('#practice-undo').hidden = entries.length === 0;
+  $('#fp-practice-count').textContent = String(entries.length);
 }
-$('#practice-log').addEventListener('click', () => {
+function logPractice() {
   const lesson = state.lessons[state.lessonIndex];
   if (!lesson) return;
   const log = loadPracticeLog();
@@ -156,8 +157,14 @@ $('#practice-log').addEventListener('click', () => {
   card.classList.remove('practice-flash');
   void card.offsetWidth; // restart animation
   card.classList.add('practice-flash');
+  const widget = $('#fullscreen-practice');
+  widget.classList.remove('fp-flash');
+  void widget.offsetWidth;
+  widget.classList.add('fp-flash');
   showToast(`已记录第 ${entries.length} 次练习 💪`);
-});
+}
+$('#practice-log').addEventListener('click', logPractice);
+$('#fp-practice-log').addEventListener('click', logPractice);
 $('#practice-undo').addEventListener('click', () => {
   const lesson = state.lessons[state.lessonIndex];
   if (!lesson) return;
@@ -487,6 +494,12 @@ document.addEventListener('keydown', (event) => {
   );
   // Range sliders keep their native arrow behavior; PageUp/PageDown still turns lesson pages.
   const isRange = target instanceof HTMLInputElement && target.type === 'range';
+  // R logs one practice session (works everywhere, including fullscreen).
+  if (event.key.toLowerCase() === 'r' && !event.metaKey && !event.ctrlKey && !event.altKey && !isTextEditing) {
+    event.preventDefault();
+    logPractice();
+    return;
+  }
   if (event.key === 'ArrowLeft' && !isTextEditing && !isRange) {
     event.preventDefault();
     selectLesson(state.lessonIndex - 1);
