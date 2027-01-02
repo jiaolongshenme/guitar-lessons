@@ -119,9 +119,9 @@ function prefetchNextLesson() {
   }
 }
 
-// Fullscreen modes show 3 pages by default; toggle cycles 3 → 4 → 2.
+// Fullscreen modes show 3 pages by default; toggle cycles 3 → 4 → 5 → 2.
 const savedCount = Number(localStorage.getItem('guitar-fullscreen-count'));
-state.fullscreenCount = [2, 3, 4].includes(savedCount) ? savedCount : 3;
+state.fullscreenCount = [2, 3, 4, 5].includes(savedCount) ? savedCount : 3;
 function spreadSize() {
   return ($('#spread-frame').classList.contains('immersive') || document.fullscreenElement) ? state.fullscreenCount : 2;
 }
@@ -314,8 +314,8 @@ $('#fullscreen').addEventListener('click', async () => {
 function updateSpreadToggle() {
   const button = $('#spread-toggle');
   if (!button) return;
-  const labels = { 2: '▥▥', 3: '▥▥▥', 4: '▥▥▥▥' };
-  const next = { 3: 4, 4: 2, 2: 3 };
+  const labels = { 2: '▥▥', 3: '▥▥▥', 4: '▥▥▥▥', 5: '▥▥▥▥▥' };
+  const next = { 3: 4, 4: 5, 5: 2, 2: 3 };
   button.textContent = labels[state.fullscreenCount];
   button.title = `当前 ${state.fullscreenCount} 页 · 点击切换为 ${next[state.fullscreenCount]} 页`;
 }
@@ -332,7 +332,7 @@ function setImmersive(on) {
 $('#immersive').addEventListener('click', () => setImmersive(!$('#spread-frame').classList.contains('immersive')));
 $('#immersive-exit').addEventListener('click', () => setImmersive(false));
 $('#spread-toggle').addEventListener('click', () => {
-  const next = { 3: 4, 4: 2, 2: 3 };
+  const next = { 3: 4, 4: 5, 5: 2, 2: 3 };
   state.fullscreenCount = next[state.fullscreenCount];
   localStorage.setItem('guitar-fullscreen-count', String(state.fullscreenCount));
   state.spreadIndex = Math.floor(state.spreadIndex / spreadSize()) * spreadSize();
