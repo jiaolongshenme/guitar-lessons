@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270102f">
-  <script src="app.js?v=20270102f" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20270102g">
+  <script src="app.js?v=20270102g" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -42,6 +42,7 @@
         <section class="stats-row" aria-label="本课资料统计">
           <div class="stat-card"><span class="stat-icon stat-pages">▤</span><div><strong id="page-count">0</strong><span>份图文资料</span></div></div>
           <div class="stat-card"><span class="stat-icon stat-audio">♫</span><div><strong id="audio-count">0</strong><span>段练习音频</span></div></div>
+          <div class="stat-card practice-card" id="practice-card"><span class="stat-icon stat-practice">✓</span><div class="practice-info"><strong><span id="practice-count">0</span> 次练习</strong><span id="practice-last">练完一次就记一笔</span></div><div class="practice-actions"><button class="practice-log-button" id="practice-log">＋ 记录一次</button><button class="practice-undo" id="practice-undo" title="撤销最近一次记录" hidden>撤销</button></div></div>
           <div class="stat-card stat-note"><span class="note-icon">✳</span><p>左右并排阅读讲义<br><strong>用 ← → 键快速切换课时</strong></p></div>
         </section>
 
