@@ -119,6 +119,16 @@ function prefetchNextLesson() {
   }
 }
 
+// Fullscreen modes (in-page immersive or OS fullscreen) show up to 3 pages side by side.
+function spreadSize() {
+  return ($('#spread-frame').classList.contains('immersive') || document.fullscreenElement) ? 3 : 2;
+}
+
+function currentPages() {
+  const lesson = state.lessons[state.lessonIndex];
+  return lesson ? lesson.resources.filter((resource) => resource.type === 'image' || resource.type === 'pdf') : [];
+}
+
 function renderSpread(pages) {
   const page = pages[state.spreadIndex];
   if (!page) {
@@ -130,8 +140,10 @@ function renderSpread(pages) {
     return;
   }
   elements.audioSection.classList.toggle('no-pages', false);
-  const second = pages[state.spreadIndex + 1];
-  elements.spread.innerHTML = [page, second].filter(Boolean).map((resource, offset) => {
+  const count = spreadSize();
+  const visible = pages.slice(state.spreadIndex, state.spreadIndex + count);
+  elements.spread.dataset.count = String(visible.length);
+  elements.spread.innerHTML = visible.map((resource, offset) => {
     const source = escapeHtml(encodePath(resource.path));
     const label = escapeHtml(resource.name);
     if (resource.type === 'pdf') {
@@ -141,9 +153,9 @@ function renderSpread(pages) {
     const displaySource = resource.preview ? escapeHtml(encodePath(resource.preview)) : source;
     return `<button class="spread-page" data-image="${source}" aria-label="放大查看 ${label}"><img src="${displaySource}" alt="${label}" loading="lazy" decoding="async"><span class="page-label">${label}</span></button>`;
   }).join('');
-  elements.spreadPosition.textContent = `${state.spreadIndex + 1}–${Math.min(state.spreadIndex + 2, pages.length)} / ${pages.length} 份资料`;
+  elements.spreadPosition.textContent = `${state.spreadIndex + 1}–${Math.min(state.spreadIndex + count, pages.length)} / ${pages.length} 份资料`;
   elements.previousSpread.disabled = state.spreadIndex === 0;
-  elements.nextSpread.disabled = state.spreadIndex + 2 >= pages.length;
+  elements.nextSpread.disabled = state.spreadIndex + count >= pages.length;
 }
 
 function formatDuration(seconds) {
@@ -182,13 +194,12 @@ function renderOtherFiles(files) {
 }
 
 function changeSpread(direction) {
-  const lesson = state.lessons[state.lessonIndex];
-  if (!lesson) return;
-  const pageCount = lesson.resources.filter((resource) => resource.type === 'image' || resource.type === 'pdf').length;
-  const next = state.spreadIndex + direction * 2;
-  if (next < 0 || next >= pageCount) return;
+  const pages = currentPages();
+  const step = spreadSize();
+  const next = state.spreadIndex + direction * step;
+  if (next < 0 || next >= pages.length) return;
   state.spreadIndex = next;
-  renderSpread(lesson.resources.filter((resource) => resource.type === 'image' || resource.type === 'pdf'));
+  renderSpread(pages);
 }
 
 function selectLesson(index) {
@@ -302,10 +313,18 @@ function setImmersive(on) {
   $('#spread-frame').classList.toggle('immersive', on);
   document.body.classList.toggle('immersive-open', on);
   $('#immersive').setAttribute('aria-pressed', String(on));
-  if (on) showToast('网页全屏 · ← → 切换课时 · Esc 退出');
+  // Align the spread to the new page count (3 in fullscreen, 2 normal).
+  state.spreadIndex = Math.floor(state.spreadIndex / spreadSize()) * spreadSize();
+  renderSpread(currentPages());
+  if (on) showToast('网页全屏 · 最多三页并排 · ← → 切换课时 · Esc 退出');
 }
 $('#immersive').addEventListener('click', () => setImmersive(!$('#spread-frame').classList.contains('immersive')));
 $('#immersive-exit').addEventListener('click', () => setImmersive(false));
+// Re-render when OS fullscreen is entered/left (including Esc exit).
+document.addEventListener('fullscreenchange', () => {
+  state.spreadIndex = Math.floor(state.spreadIndex / spreadSize()) * spreadSize();
+  renderSpread(currentPages());
+});
 
 elements.spread.addEventListener('click', (event) => {
   const page = event.target.closest('[data-image]');
