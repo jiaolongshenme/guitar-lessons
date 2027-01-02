@@ -244,7 +244,7 @@ async function loadLessons() {
       }
     }
   } catch { /* fall through to the static manifest */ }
-  const response = await fetch('lessons.json');
+  const response = await fetch(`lessons.json?t=${Date.now()}`, { cache: 'no-store' });
   if (!response.ok) throw new Error('课程清单读取失败，请先运行 node generate-manifest.js 生成 lessons.json');
   return response.json();
 }
