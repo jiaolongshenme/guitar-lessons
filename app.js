@@ -103,6 +103,7 @@ function renderLesson() {
   renderSpread(pages);
   renderAudios(audios);
   renderOtherFiles(otherFiles);
+  renderPractice();
   history.replaceState(null, '', `${location.pathname}?lesson=${lesson.number}`);
   document.title = `${lesson.title} · 吉他课件`;
   prefetchNextLesson();
@@ -118,6 +119,57 @@ function prefetchNextLesson() {
     image.src = encodePath(resource.preview);
   }
 }
+
+// Practice log: per-lesson timestamps kept in localStorage only (no server).
+const PRACTICE_KEY = 'guitar-practice-log';
+function loadPracticeLog() {
+  try { return JSON.parse(localStorage.getItem(PRACTICE_KEY)) || {}; } catch { return {}; }
+}
+function savePracticeLog(log) {
+  localStorage.setItem(PRACTICE_KEY, JSON.stringify(log));
+}
+function formatPracticeTime(timestamp) {
+  const date = new Date(timestamp);
+  const today = new Date();
+  const sameDay = date.toDateString() === today.toDateString();
+  const hm = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+  return sameDay ? `今天 ${hm}` : `${date.getMonth() + 1}月${date.getDate()}日 ${hm}`;
+}
+function renderPractice() {
+  const lesson = state.lessons[state.lessonIndex];
+  if (!lesson) return;
+  const entries = loadPracticeLog()[lesson.number] || [];
+  $('#practice-count').textContent = String(entries.length);
+  $('#practice-last').textContent = entries.length ? `最近：${formatPracticeTime(entries[entries.length - 1])}` : '练完一次就记一笔';
+  $('#practice-undo').hidden = entries.length === 0;
+}
+$('#practice-log').addEventListener('click', () => {
+  const lesson = state.lessons[state.lessonIndex];
+  if (!lesson) return;
+  const log = loadPracticeLog();
+  const entries = log[lesson.number] || [];
+  entries.push(Date.now());
+  log[lesson.number] = entries;
+  savePracticeLog(log);
+  renderPractice();
+  const card = $('#practice-card');
+  card.classList.remove('practice-flash');
+  void card.offsetWidth; // restart animation
+  card.classList.add('practice-flash');
+  showToast(`已记录第 ${entries.length} 次练习 💪`);
+});
+$('#practice-undo').addEventListener('click', () => {
+  const lesson = state.lessons[state.lessonIndex];
+  if (!lesson) return;
+  const log = loadPracticeLog();
+  const entries = log[lesson.number] || [];
+  if (!entries.length) return;
+  entries.pop();
+  log[lesson.number] = entries;
+  savePracticeLog(log);
+  renderPractice();
+  showToast('已撤销最近一次记录');
+});
 
 // Fullscreen modes show 3 pages by default; toggle cycles 3 → 4 → 5 → 2.
 const savedCount = Number(localStorage.getItem('guitar-fullscreen-count'));
