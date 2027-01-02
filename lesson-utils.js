@@ -1,4 +1,20 @@
 // Shared helpers for the lesson manifest generators (server.js & generate-manifest.js).
+const fs = require('node:fs');
+const path = require('node:path');
+
+// Manually verified song titles (read from the sheet-music images) for lessons
+// whose audio filenames don't reveal a song name. Keys are lesson numbers.
+let overrides = {};
+try {
+  overrides = JSON.parse(fs.readFileSync(path.join(__dirname, 'song-overrides.json'), 'utf8'));
+} catch { /* overrides file missing — fall back to audio-derived names only */ }
+
+// Derive a song name for a lesson: manual override first, then first practice audio.
+function songName(lessonNumber, resources) {
+  const override = overrides[String(lessonNumber)];
+  if (override) return override;
+  return songNameFromResources(resources);
+}
 
 // Derive a song name from the first practice-audio filename of a lesson.
 // Strips extensions, accompaniment/tempo suffixes and performer suffixes.
@@ -19,4 +35,4 @@ function songNameFromResources(resources) {
   return name;
 }
 
-module.exports = { songNameFromResources };
+module.exports = { songName, songNameFromResources };
