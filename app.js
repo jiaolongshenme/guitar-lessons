@@ -119,8 +119,8 @@ function prefetchNextLesson() {
   }
 }
 
-// Fullscreen modes show 2 (default, larger) or 3 pages; toggle via the toolbar button.
-state.fullscreenCount = Number(localStorage.getItem('guitar-fullscreen-count')) === 3 ? 3 : 2;
+// Fullscreen modes show 3 pages by default (toggle to 2 for even larger pages).
+state.fullscreenCount = Number(localStorage.getItem('guitar-fullscreen-count')) === 2 ? 2 : 3;
 function spreadSize() {
   return ($('#spread-frame').classList.contains('immersive') || document.fullscreenElement) ? state.fullscreenCount : 2;
 }
