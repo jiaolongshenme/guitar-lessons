@@ -296,6 +296,17 @@ $('#fullscreen').addEventListener('click', async () => {
   } catch { showToast('当前浏览器无法开启全屏'); }
 });
 
+// In-page immersive mode: fixed overlay inside the page (no OS fullscreen),
+// centered spread, keyboard lesson navigation still works, Esc exits.
+function setImmersive(on) {
+  $('#spread-frame').classList.toggle('immersive', on);
+  document.body.classList.toggle('immersive-open', on);
+  $('#immersive').setAttribute('aria-pressed', String(on));
+  if (on) showToast('网页全屏 · ← → 切换课时 · Esc 退出');
+}
+$('#immersive').addEventListener('click', () => setImmersive(!$('#spread-frame').classList.contains('immersive')));
+$('#immersive-exit').addEventListener('click', () => setImmersive(false));
+
 elements.spread.addEventListener('click', (event) => {
   const page = event.target.closest('[data-image]');
   if (!page) return;
@@ -369,6 +380,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
     closeMobileMenu();
     if (document.activeElement === elements.search) elements.search.blur();
+    if ($('#spread-frame').classList.contains('immersive')) setImmersive(false);
     return;
   }
   // Enter leaves search mode, so arrow navigation is immediately available again.
